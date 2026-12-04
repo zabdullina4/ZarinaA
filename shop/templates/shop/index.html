@@ -1,0 +1,58 @@
+{% load static %}
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Тропа — Каталог снаряжения</title>
+    <link rel="icon" href="{% static 'shop/app.ico' %}">
+    <link rel="stylesheet" href="{% static 'shop/catalog.css' %}">
+</head>
+<body>
+    <header class="top">
+        <div class="wrap top-inner">
+            <img class="logo" src="{% static 'shop/logo.png' %}" width="136" height="47" alt="Тропа">
+            <p>Туристическое снаряжение</p>
+        </div>
+    </header>
+    <main class="wrap">
+        <div class="heading">
+            <h1>Каталог снаряжения</h1>
+            {% if reference_date %}
+                <p><time datetime="{{ reference_date|date:'Y-m-d' }}">{{ reference_date|date:'d.m.Y' }}</time> · дата расчёта скидок</p>
+            {% endif %}
+        </div>
+        {% if database_error %}
+            <p class="notice" role="alert">Каталог недоступен. Проверьте файл базы данных и обновите страницу.</p>
+        {% else %}
+            <ul class="items" aria-label="Товары">
+                {% for row in rows %}
+                    {% with product=row.product %}
+                    <li class="item{% if row.low_stock %} item-low{% endif %}" data-sku="{{ product.sku }}">
+                        <div class="item-photo">
+                            <img src="{% static product.image %}" alt="{{ product.name }}"{% if forloop.counter > 3 %} loading="lazy"{% endif %}>
+                        </div>
+                        <div class="item-info">
+                            <p class="item-category">{{ product.section.category.name }} <span>{{ product.sku }}</span></p>
+                            <h2>{{ product.name }}</h2>
+                            <dl class="item-details">
+                                <dt>Производитель</dt><dd>{{ product.supplier.name }}</dd>
+                                <dt>Состав</dt><dd>{{ row.materials|default:'Не указан' }}</dd>
+                                <dt>В наличии</dt><dd class="quantity">{{ row.availability }} ({{ product.in_stock }} шт.)</dd>
+                            </dl>
+                        </div>
+                        <div class="item-cost">
+                            {% if row.old_price %}<span class="sale">−25%</span>{% endif %}
+                            <strong class="price">{{ row.price }}</strong>
+                            {% if row.old_price %}<del>{{ row.old_price }}</del>{% endif %}
+                        </div>
+                    </li>
+                    {% endwith %}
+                {% empty %}
+                    <li class="notice">В каталоге пока нет товаров.</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    </main>
+</body>
+</html>

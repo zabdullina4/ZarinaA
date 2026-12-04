@@ -1,9 +1,20 @@
-# Тропа
+# Магазин «Тропа»
 
-Учебная практика УП.11. Задание № 1 — база магазина туристического снаряжения.
+Учебный проект по УП.11. Каталог туристического снаряжения на Django показывает товары, остатки и цены с учётом скидки.
 
-[Рабочая Shop.db](database/Shop.db) · [SQL с данными](database/shop.sql) · [ER-диаграмма PDF](docs/er-diagram.pdf)
+## Запуск
 
-[Снимок исходной схемы](docs/er-diagram.png) находится на первой странице PDF. Вторая страница показывает рабочую схему.
+Нужен Python 3.11 или новее. Выполни в папке проекта:
 
-Команда `python tools/prepare_shop.py` собирает базу из `database/source/Shop.db`. Для сборки нужны Python 3.11 и SQLite 3.37 или новее.
+```bash
+python -m pip install -r requirements.txt
+python manage.py runserver
+```
+
+Открой [каталог](http://127.0.0.1:8000/).
+
+## База данных
+
+[Shop.db](database/Shop.db) · [SQL с данными](database/shop.sql) · [ER в PNG](docs/er-diagram.png) · [ER в PDF](docs/er-diagram.pdf)
+
+В PDF первая страница показывает исходную базу, вторая — схему базы каталога.
